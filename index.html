@@ -1,0 +1,480 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">  
+<title>My Love For You 💕</title>  
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">  
+<style>  
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }  
+  :root {  
+    --rose: #e8637a;  
+    --blush: #f7c5ce;  
+    --deep: #1a0a0e;  
+    --cream: #fdf4f5;  
+    --gold: #c9a96e;  
+  }  
+  html, body {  
+    width: 100%; height: 100%;  
+    overflow-x: hidden;  
+    background: var(--deep);  
+    font-family: 'Cormorant Garamond', serif;  
+    color: var(--cream);  
+    cursor: default;  
+  }  
+  /* ── PARTICLES ── */  
+  #particles {  
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;  
+    overflow: hidden;  
+  }  
+  .heart-p {  
+    position: absolute;  
+    font-size: clamp(10px, 2vw, 18px);  
+    opacity: 0;  
+    animation: floatUp linear infinite;  
+    color: var(--rose);  
+    filter: blur(0.5px);  
+  }  
+  @keyframes floatUp {  
+    0%   { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0; }  
+    10%  { opacity: 0.6; }  
+    90%  { opacity: 0.3; }  
+    100% { transform: translateY(-10vh) scale(1.2) rotate(20deg); opacity: 0; }  
+  }  
+  /* ── PAGES ── */  
+  .page {  
+    display: none;  
+    min-height: 100vh;  
+    position: relative;  
+    z-index: 1;  
+    padding: 0 20px;  
+  }  
+  .page.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }  
+  /* ── PAGE 1 — INTRO ── */  
+  #page1 { text-align: center; }  
+  .rose-icon { font-size: clamp(40px,10vw,72px); margin-bottom: 24px; animation: pulse 2.5s ease-in-out infinite; }  
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }  
+  #page1 h1 {  
+    font-size: clamp(28px, 7vw, 64px);  
+    font-weight: 300;  
+    font-style: italic;  
+    letter-spacing: 2px;  
+    line-height: 1.2;  
+    background: linear-gradient(135deg, var(--cream) 0%, var(--blush) 50%, var(--gold) 100%);  
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;  
+    background-clip: text;  
+    margin-bottom: 16px;  
+  }  
+  #page1 .subtitle {  
+    font-family: 'Montserrat', sans-serif;  
+    font-size: clamp(10px,2.5vw,14px);  
+    font-weight: 200;  
+    letter-spacing: 6px;  
+    text-transform: uppercase;  
+    color: var(--blush);  
+    opacity: 0.7;  
+    margin-bottom: 48px;  
+  }  
+  /* ── PAGE 2 — PHOTO SLIDESHOW ── */  
+  #page2 { gap: 0; }  
+  .slide-wrap {  
+    width: min(480px, 90vw);  
+    position: relative;  
+  }  
+  .slide-header {  
+    font-family: 'Montserrat', sans-serif;  
+    font-size: clamp(9px,2.2vw,11px);  
+    letter-spacing: 8px;  
+    text-transform: uppercase;  
+    color: var(--gold);  
+    text-align: center;  
+    margin-bottom: 24px;  
+    opacity: 0.8;  
+  }  
+  .photo-frame {  
+    width: 100%;  
+    aspect-ratio: 4/5;  
+    border-radius: 4px;  
+    overflow: hidden;  
+    position: relative;  
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(201,169,110,0.2);  
+  }  
+  .photo-frame img {  
+    width: 100%; height: 100%;  
+    object-fit: cover;  
+    position: absolute; inset: 0;  
+    opacity: 0;  
+    transition: opacity 1.2s ease;  
+  }  
+  .photo-frame img.visible { opacity: 1; }  
+  .slide-caption {  
+    text-align: center;  
+    margin-top: 24px;  
+    font-style: italic;  
+    font-size: clamp(16px,4vw,22px);  
+    color: var(--blush);  
+    min-height: 60px;  
+    transition: opacity 0.6s;  
+  }  
+  .slide-dots {  
+    display: flex; gap: 8px;  
+    justify-content: center;  
+    margin-top: 20px;  
+  }  
+  .dot {  
+    width: 6px; height: 6px;  
+    border-radius: 50%;  
+    background: rgba(255,255,255,0.25);  
+    transition: all 0.4s;  
+  }  
+  .dot.active { background: var(--gold); width: 20px; border-radius: 3px; }  
+  /* ── PAGE 3 — LOVE METER ── */  
+  #page3 { text-align: center; gap: 28px; }  
+  .love-title {  
+    font-size: clamp(22px,6vw,48px);  
+    font-weight: 300;  
+    font-style: italic;  
+    background: linear-gradient(135deg, var(--cream), var(--gold));  
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;  
+    background-clip: text;  
+  }  
+  .reasons-grid {  
+    display: grid;  
+    grid-template-columns: repeat(2, 1fr);  
+    gap: 12px;  
+    width: min(480px, 90vw);  
+  }  
+  .reason-card {  
+    background: rgba(255,255,255,0.04);  
+    border: 1px solid rgba(201,169,110,0.15);  
+    border-radius: 8px;  
+    padding: 16px 12px;  
+    text-align: left;  
+    opacity: 0;  
+    transform: translateY(20px);  
+    transition: all 0.5s ease;  
+  }  
+  .reason-card.show { opacity: 1; transform: translateY(0); }  
+  .reason-card .emoji { font-size: 20px; display: block; margin-bottom: 6px; }  
+  .reason-card p {  
+    font-size: clamp(11px,2.8vw,14px);  
+    font-style: italic;  
+    color: var(--blush);  
+    line-height: 1.5;  
+  }  
+  /* ── PAGE 4 — THE QUESTION ── */  
+  #page4 { text-align: center; min-height: 100vh; overflow: hidden; }  
+  .question-wrap { position: relative; z-index: 2; }  
+  .question-wrap .q-heart { font-size: 48px; margin-bottom: 20px; animation: pulse 2.5s infinite; }  
+  .question-text {  
+    font-size: clamp(24px,7vw,52px);  
+    font-weight: 300;  
+    font-style: italic;  
+    line-height: 1.2;  
+    margin-bottom: 12px;  
+    background: linear-gradient(135deg, var(--cream) 0%, var(--blush) 100%);  
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;  
+    background-clip: text;  
+  }  
+  .question-sub {  
+    font-family: 'Montserrat', sans-serif;  
+    font-size: clamp(9px,2vw,11px);  
+    letter-spacing: 5px;  
+    text-transform: uppercase;  
+    color: var(--gold);  
+    opacity: 0.7;  
+    margin-bottom: 52px;  
+  }  
+  .btn-group {  
+    display: flex; gap: 20px;  
+    justify-content: center;  
+    align-items: center;  
+    flex-wrap: wrap;  
+  }  
+  .btn {  
+    font-family: 'Cormorant Garamond', serif;  
+    font-size: clamp(16px,4vw,22px);  
+    font-style: italic;  
+    letter-spacing: 2px;  
+    padding: 14px 40px;  
+    border-radius: 60px;  
+    border: none;  
+    cursor: pointer;  
+    transition: all 0.3s ease;  
+    position: relative;  
+    z-index: 5;  
+  }  
+  .btn-yes {  
+    background: linear-gradient(135deg, var(--rose), #c94d68);  
+    color: white;  
+    box-shadow: 0 8px 32px rgba(232,99,122,0.4);  
+  }  
+  .btn-yes:hover { transform: scale(1.06); box-shadow: 0 12px 40px rgba(232,99,122,0.6); }  
+  .btn-no {  
+    background: transparent;  
+    color: rgba(255,255,255,0.35);  
+    border: 1px solid rgba(255,255,255,0.15);  
+    transition: opacity 0.2s;  
+    position: fixed;  
+    z-index: 4;  
+  }  
+  /* ── NO-ATTEMPTS SHRINK ── */  
+  .no-shrink-1 { transform: scale(0.85) !important; opacity: 0.3 !important; }  
+  .no-shrink-2 { transform: scale(0.7) !important; opacity: 0.2 !important; }  
+  .no-shrink-3 { transform: scale(0.55) !important; opacity: 0.1 !important; }  
+  /* ── PAGE 5 — YES! ── */  
+  #page5 { text-align: center; gap: 20px; }  
+  #page5 .yay { font-size: clamp(50px,15vw,100px); animation: spin 1s ease forwards; }  
+  @keyframes spin { 0%{transform:rotate(-20deg) scale(0)} 60%{transform:rotate(10deg) scale(1.2)} 100%{transform:rotate(0) scale(1)} }  
+  #page5 h2 {  
+    font-size: clamp(28px,8vw,64px);  
+    font-weight: 300;  
+    font-style: italic;  
+    background: linear-gradient(135deg, var(--cream) 20%, var(--rose) 60%, var(--gold) 100%);  
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;  
+    background-clip: text;  
+    line-height: 1.2;  
+  }  
+  #page5 .forever {  
+    font-family: 'Montserrat', sans-serif;  
+    font-size: clamp(9px,2.2vw,12px);  
+    letter-spacing: 8px;  
+    text-transform: uppercase;  
+    color: var(--gold);  
+    opacity: 0.8;  
+  }  
+  .confetti-hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }  
+  .ch {  
+    position: absolute;  
+    font-size: clamp(16px,4vw,30px);  
+    animation: confettiFall linear forwards;  
+    top: -40px;  
+  }  
+  @keyframes confettiFall {  
+    0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }  
+    100% { transform: translateY(110vh) rotate(360deg) scale(0.5); opacity: 0; }  
+  }  
+  /* ── BUTTONS (generic) ── */  
+  .cta {  
+    font-family: 'Montserrat', sans-serif;  
+    font-size: clamp(9px,2.2vw,11px);  
+    letter-spacing: 6px;  
+    text-transform: uppercase;  
+    padding: 14px 32px;  
+    border-radius: 60px;  
+    border: 1px solid rgba(201,169,110,0.4);  
+    background: transparent;  
+    color: var(--gold);  
+    cursor: pointer;  
+    transition: all 0.3s;  
+  }  
+  .cta:hover { background: rgba(201,169,110,0.1); border-color: var(--gold); letter-spacing: 8px; }  
+  .cta-rose {  
+    background: linear-gradient(135deg, var(--rose), #c94d68);  
+    border-color: transparent;  
+    color: white;  
+    font-size: clamp(9px,2.2vw,12px);  
+    letter-spacing: 5px;  
+    box-shadow: 0 8px 24px rgba(232,99,122,0.35);  
+  }  
+  .cta-rose:hover { transform: scale(1.04); box-shadow: 0 12px 32px rgba(232,99,122,0.5); letter-spacing: 6px; }  
+  /* ── ORNAMENT ── */  
+  .ornament { color: var(--gold); opacity: 0.4; font-size: 18px; letter-spacing: 8px; }  
+  /* ── FADE IN ── */  
+  .fade-in { animation: fadeIn 1.2s ease forwards; }  
+  .fade-in-slow { animation: fadeIn 2.4s ease forwards; }  
+  @keyframes fadeIn { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }  
+  /* gradient overlays on photo */  
+  .photo-frame::after {  
+    content:'';  
+    position:absolute; inset:0;  
+    background: linear-gradient(to top, rgba(26,10,14,0.7) 0%, transparent 50%);  
+    pointer-events:none;  
+  }  
+</style>  
+</head>  
+<body>  
+<div id="particles"></div>  
+<section class="page active" id="page1">  
+  <div class="rose-icon">🌹</div>  
+  <div class="ornament">✦ ✦ ✦</div>  
+  <br>  
+  <h1 class="fade-in">There is something<br>I need to tell you…</h1>  
+  <p class="subtitle fade-in">a love letter, just for you</p>  
+  <button class="cta-rose cta fade-in" onclick="goTo(2)">Open Your Heart &nbsp;→</button>  
+</section>  
+<section class="page" id="page2">  
+  <div class="slide-wrap">  
+    <p class="slide-header">Our Story</p>  
+    <div class="photo-frame" id="photoFrame">  
+      <img src="photo1.jpg" alt="Photo 1" class="visible">  
+      <img src="photo2.jpg" alt="Photo 2">  
+      <img src="photo3.jpg" alt="Photo 3">  
+      <img src="photo4.jpg" alt="Photo 4">  
+    </div>  
+    <p class="slide-caption" id="slideCaption">"Every moment with you feels like a dream…"</p>  
+    <div class="slide-dots" id="dots"></div>  
+  </div>  
+  <br>  
+  <button class="cta" onclick="goTo(3)">Continue &nbsp;→</button>  
+</section>  
+<section class="page" id="page3">  
+  <p class="ornament">✦ ✦ ✦</p>  
+  <h2 class="love-title">Why I Love You</h2>  
+  <div class="reasons-grid" id="reasonsGrid">  
+    <div class="reason-card"><span class="emoji">😂</span><p>Your laugh is the best sound in the entire world</p></div>  
+    <div class="reason-card"><span class="emoji">🌙</span><p>The way you make even ordinary nights magical</p></div>  
+    <div class="reason-card"><span class="emoji">🤝</span><p>You believe in me even when I don't believe in myself</p></div>  
+    <div class="reason-card"><span class="emoji">💬</span><p>I can tell you absolutely anything without fear</p></div>  
+    <div class="reason-card"><span class="emoji">🌸</span><p>Your kindness makes the whole world softer</p></div>  
+    <div class="reason-card"><span class="emoji">♾️</span><p>Every day with you is a gift I never take for granted</p></div>  
+  </div>  
+  <button class="cta-rose cta" id="questionBtn" onclick="goTo(4)" style="opacity:0;pointer-events:none">I have a question for you &nbsp;→</button>  
+</section>  
+<section class="page" id="page4">  
+  <div class="question-wrap fade-in">  
+    <div class="q-heart">💕</div>  
+    <p class="question-text">Do you love me?</p>  
+    <p class="question-sub">choose carefully, my love</p>  
+    <div class="btn-group" id="btnGroup">  
+      <button class="btn btn-yes" onclick="goToYes()">Yes, I do 💕</button>  
+      <button class="btn btn-no" id="noBtn" onclick="runAwayNo()">No</button>  
+    </div>  
+    <p id="noTease" style="margin-top:28px;font-style:italic;font-size:14px;color:rgba(255,255,255,0.3);min-height:24px;"></p>  
+  </div>  
+</section>  
+<section class="page" id="page5">  
+  <div class="confetti-hearts" id="confetti"></div>  
+  <div class="yay fade-in">💍</div>  
+  <h2 class="fade-in">I knew it all along…</h2>  
+  <p class="ornament">✦ ✦ ✦</p>  
+  <p class="fade-in" style="font-style:italic;font-size:clamp(16px,4vw,24px);color:var(--blush);max-width:360px;line-height:1.7;text-align:center;">  
+    You are my home, my adventure,<br>my favourite everything.  
+  </p>  
+  <p class="forever fade-in">Forever &amp; Always ∞</p>  
+</section>  
+<script>  
+/* ── PARTICLES ── */  
+const pWrap = document.getElementById('particles');  
+for(let i=0;i<28;i++){  
+  const h=document.createElement('div');  
+  h.className='heart-p';  
+  h.textContent=['❤️','🌹','💕','✨','🌸','💗'][Math.floor(Math.random()*6)];  
+  h.style.left=Math.random()*100+'vw';  
+  h.style.animationDuration=(8+Math.random()*14)+'s';  
+  h.style.animationDelay=Math.random()*12+'s';  
+  h.style.fontSize=(10+Math.random()*16)+'px';  
+  pWrap.appendChild(h);  
+}  
+/* ── PAGE TRANSITIONS ── */  
+function goTo(n){  
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));  
+  document.getElementById('page'+n).classList.add('active');  
+  if(n===2) startSlideshow();  
+  if(n===3) animateReasons();  
+  if(n===4) initNoBtn();  
+}  
+/* ── SLIDESHOW ── */  
+const captions=[  
+  '"Every moment with you feels like a dream…"',  
+  '"You make the ordinary feel extraordinary."',  
+  '"My heart chose you — and it chooses you every single day."',  
+  '"With you, I am exactly where I belong."'  
+];  
+let cur=0,slideTimer;  
+const images = document.querySelectorAll('.photo-frame img');  
+function buildDots(){  
+  const d=document.getElementById('dots');  
+  d.innerHTML='';  
+  images.forEach((_,i)=>{  
+    const dot=document.createElement('div');  
+    dot.className='dot'+(i===0?' active':'');  
+    d.appendChild(dot);  
+  });  
+}  
+function showSlide(idx){  
+  images.forEach((img, i) => {  
+    img.classList.toggle('visible', i === idx);  
+  });  
+  document.getElementById('slideCaption').textContent=captions[idx];  
+  document.querySelectorAll('.dot').forEach((d,i)=>{  
+    d.classList.toggle('active',i===idx);  
+  });  
+}  
+function startSlideshow(){  
+  if(images.length === 0) return;  
+  buildDots(); showSlide(0); cur=0;  
+  clearInterval(slideTimer);  
+  slideTimer=setInterval(()=>{ cur=(cur+1)%images.length; showSlide(cur); },3200);  
+}  
+/* ── REASONS CARDS ── */  
+function animateReasons(){  
+  const cards=document.querySelectorAll('.reason-card');  
+  const btn=document.getElementById('questionBtn');  
+  cards.forEach((c,i)=>{  
+    setTimeout(()=>{  
+      c.classList.add('show');  
+      if(i===cards.length-1){  
+        setTimeout(()=>{ btn.style.opacity='1'; btn.style.pointerEvents='auto'; },400);  
+      }  
+    },i*220);  
+  });  
+}  
+/* ── NO BUTTON RUN AWAY ── */  
+let noClicks=0;  
+const teases=[  
+  "Are you sure? 🥺","Think again…","That's not right!","Come on… 💕",  
+  "Look in your heart ❤️","Last chance…","You really mean it?","I know the truth…"  
+];  
+function initNoBtn(){  
+  noClicks=0;  
+  const no=document.getElementById('noBtn');  
+  no.style.position='fixed';  
+  no.style.top='60%'; no.style.left='60%';  
+  no.style.transform='translate(-50%,-50%)';  
+  no.className='btn btn-no';  
+  document.getElementById('noTease').textContent='';  
+}  
+function runAwayNo(){  
+  noClicks++;  
+  const no=document.getElementById('noBtn');  
+  document.getElementById('noTease').textContent=teases[noClicks-1]||'';  
+  if(noClicks>=9){  
+    no.style.display='none';  
+    document.getElementById('noTease').textContent='';  
+    return;  
+  }  
+  const margin=80;  
+  const maxX=window.innerWidth-margin*2;  
+  const maxY=window.innerHeight-margin*2;  
+  const rx=margin+Math.random()*maxX;  
+  const ry=margin+Math.random()*maxY;  
+  no.style.top=ry+'px'; no.style.left=rx+'px';  
+  no.style.transform='none';  
+  no.classList.remove('no-shrink-1','no-shrink-2','no-shrink-3');  
+  if(noClicks>=7) no.classList.add('no-shrink-3');  
+  else if(noClicks>=5) no.classList.add('no-shrink-2');  
+  else if(noClicks>=3) no.classList.add('no-shrink-1');  
+}  
+/* ── GO TO YES ── */  
+function goToYes(){  
+  goTo(5);  
+  launchConfetti();  
+}  
+function launchConfetti(){  
+  const wrap=document.getElementById('confetti');  
+  wrap.innerHTML='';  
+  const emojis=['❤️','💕','🌹','✨','💗','🌸','💍','🎉'];  
+  for(let i=0;i<40;i++){  
+    const el=document.createElement('div');  
+    el.className='ch';  
+    el.textContent=emojis[Math.floor(Math.random()*emojis.length)];  
+    el.style.left=Math.random()*100+'vw';  
+    el.style.fontSize=(14+Math.random()*22)+'px';  
+    el.style.animationDuration=(2+Math.random()*3)+'s';  
+    el.style.animationDelay=(Math.random()*2)+'s';  
+    wrap.appendChild(el);  
+  }  
+}  
+</script>  
+</body>  
+</html>
